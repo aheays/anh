@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=80", "setuptools_scm>=9.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anh" 
+authors = [
+  {name = "Alan Heays", email = "crumble@fastmail.com"},
+]
+version = "0.1"
+
+## project dependencies
+dependencies = [
+    ### 'networkx',
+    ### 'yamale',
+    ### 'ruamel.yaml',
+    'numpy',
+    ### 'pandas',
+    ### 'matplotlib',
+    ### 'pyqt5',
+    ### 'seaborn',
+    ### 'polars',
+    ### 'pyarrow',
+    ### 'solara',
+    ### 'fastexcel',
+    ### #'solara[assets]', # installing assets means internet access not required to run app (?)
+    ### 'rasterio',
+    ### 'geopandas',
+    ### 'ollama>=0.6',
+    ### 'httpx','psutil', 'odfpy',  #  for LLM interaction
+    ### 'pytest','pytest-xdist',    # testing framework, and extension to run in parallel
+    ### 'typeguard','matplotlib-inline'  # for some reason needed by pyinstaller?
+    ]
+
+
+[tool.setuptools]
+packages = ["anh"]
+
+[tool.pytest.ini_options]
+## recommmended by https://docs.pytest.org/en/7.1.x/explanation/goodpractices.html
+addopts = ["--import-mode=importlib",]
+
+
+[tool.ruff]
+exclude = [
+    ".git",
+    "build",
+    "dist",
+    "site-packages",
+]
+# Same as Black.
+line-length = 88
+indent-width = 4
